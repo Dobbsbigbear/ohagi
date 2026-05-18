@@ -1,0 +1,59 @@
+{
+  "default": {
+    "paths": ["acceptance/features/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": [
+      "progress-bar",
+      "html:acceptance-reports/report.html",
+      "junit:acceptance-reports/junit-report.xml"
+    ],
+    "parallel": 1,
+    "retry": 1
+  },
+  "smoke": {
+    "paths": ["acceptance/features/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "tags": "@smoke",
+    "format": ["progress-bar", "junit:acceptance-reports/junit-smoke.xml"]
+  },
+  "graph": {
+    "paths": ["acceptance/features/US-04_graph/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": ["progress-bar"]
+  },
+  "timeline": {
+    "paths": ["acceptance/features/US-05_timeline/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": ["progress-bar"]
+  },
+  "gallery": {
+    "paths": ["acceptance/features/US-06_gallery/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": ["progress-bar"]
+  }
+}

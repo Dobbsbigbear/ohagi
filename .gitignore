@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Node.js
+client/node_modules/
+client/dist/
+client/.vite/
+
+# Test reports
+client/acceptance-reports/
+
+# Logs
+*.log
+nohup.out
