@@ -60,3 +60,21 @@ export class ServiceError extends Error {
     this.name = 'ServiceError'
   }
 }
+
+// --- Auth & User (Unit 1) ---
+
+export type UserRole = 'viewer' | 'poster' | 'admin'
+
+export interface AppUser {
+  uid: string
+  nickname: string
+  email: string
+  role: UserRole
+  createdAt: string // ISO 8601
+}
+
+// --- Likes (Unit 3) ---
+
+export interface LikeDoc {
+  count: number
+}

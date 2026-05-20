@@ -1,11 +1,12 @@
+import 'fake-indexeddb/auto'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { IDBFactory } from 'fake-indexeddb'
 import { db } from '../../db/database'
 import { RecordFormPage } from '../RecordFormPage'
 import { useRecordStore } from '../../stores/useRecordStore'
+import { RecordService } from '../../services/RecordService'
 
 const renderPage = (path = '/record') =>
   render(
@@ -15,8 +16,7 @@ const renderPage = (path = '/record') =>
   )
 
 beforeEach(async () => {
-  globalThis.indexedDB = new IDBFactory()
-  db.close()
+  await db.delete()
   await db.open()
   useRecordStore.setState({ records: [], isLoading: false, period: 'all' })
 })
@@ -57,9 +57,15 @@ describe('RecordFormPage', () => {
   })
 
   describe('編集モード', () => {
-    it('ページタイトルが「記録を編集」になる', () => {
+    it('ページタイトルが「記録を編集」になる', async () => {
+      await RecordService.create({
+        date: '2024-01-15',
+        weightKg: 3.45,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
       renderPage('/record?id=1')
-      expect(screen.getByText('記録を編集')).toBeInTheDocument()
+      await waitFor(() => expect(screen.getByText('記録を編集')).toBeInTheDocument())
     })
   })
 

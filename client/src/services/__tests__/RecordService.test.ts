@@ -1,5 +1,5 @@
+import 'fake-indexeddb/auto'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { IDBFactory } from 'fake-indexeddb'
 import { db } from '../../db/database'
 import { RecordService } from '../RecordService'
 import type { GrowthRecord } from '../../types'
@@ -14,9 +14,7 @@ const makeRecord = (overrides: Partial<GrowthRecord> = {}): Omit<GrowthRecord, '
 })
 
 beforeEach(async () => {
-  // 各テスト前に DB を完全リセット
-  globalThis.indexedDB = new IDBFactory()
-  db.close()
+  await db.delete()
   await db.open()
 })
 

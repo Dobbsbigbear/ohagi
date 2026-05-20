@@ -37,7 +37,7 @@ describe('WeightInput', () => {
     it('fc.float で有効値はエラーなし', () => {
       fc.assert(
         fc.property(
-          fc.float({ min: 0.01, max: 98.99, noNaN: true }),
+          fc.float({ min: Math.fround(0.01), max: Math.fround(98.99), noNaN: true }),
           (weight) => validateWeight(weight) === null,
         ),
       )
@@ -48,7 +48,7 @@ describe('WeightInput', () => {
     it('fc.float で 99 以上はエラー', () => {
       fc.assert(
         fc.property(
-          fc.float({ min: 99, max: 1000, noNaN: true }),
+          fc.float({ min: Math.fround(99), max: Math.fround(1000), noNaN: true }),
           (weight) => validateWeight(weight) !== null,
         ),
       )

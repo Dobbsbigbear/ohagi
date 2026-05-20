@@ -372,3 +372,235 @@
 **User Input**: （自動進行）
 **AI Response**: 全15ステップ完了。dateUtils.ts（formatXAxisDate追加）/ WeightChart.tsx（Recharts+useMemo）/ GraphPage.tsx / TimelinePage.tsx（RecordCard含む）/ PhotoThumbnail.tsx（PATTERN-02）/ PhotoModal.tsx（PATTERN-14）/ PhotoGalleryPage.tsx 生成。テスト7ファイル（dateUtils/WeightChart/GraphPage/TimelinePage/PhotoThumbnail/PhotoModal/PhotoGalleryPage）生成。code-summary.md 生成。
 **Context**: CONSTRUCTION Phase - Code Generation (Unit 3: 可視化) Complete
+
+---
+
+## Workspace Detection - 仕様追加
+**Timestamp**: 2026-05-20T00:00:00Z
+**User Input**: "仕様追加をお願いします / 要件１：ユーザー管理の追加 / 要件２：「いいね」機能の実装"
+**AI Response**: 既存プロジェクト（Brownfield）を検出。コード存在: Yes。前フェーズ設計ドキュメント存在。Reverse Engineering スキップ。Requirements Analysis へ進行。
+**Context**: INCEPTION Phase - Workspace Detection（仕様追加フロー）
+
+---
+
+## Requirements Analysis - 仕様追加
+**Timestamp**: 2026-05-20T00:01:00Z
+**User Input（質問回答）**:
+- 認証方式: Firebase Authentication（Google + Yahoo）
+- ロール定義: 投稿者＝記録追加のみ、管理者＝全権限
+- いいね保存先: Firebase Firestore
+- セッション定義: ブラウザタブを閉じるまで
+- データアクセス: 同じデバイスのみ（IndexedDBのまま）
+**AI Response**: requirements-v2.md 生成。FR-11〜FR-16・NFR-S1〜NFR-M2 定義。
+**Context**: INCEPTION Phase - Requirements Analysis Complete
+
+---
+
+## Requirements Analysis - 修正
+**Timestamp**: 2026-05-20T00:02:00Z
+**User Input**: "投稿者は記録の編集と削除も可能です。"
+**AI Response**: ロール定義を修正。投稿者＝記録の追加・編集・削除、管理者＝投稿者の全権限＋ユーザー管理。FR-13 の編集・削除ボタン表示条件も投稿者・管理者両方に変更。
+**Context**: INCEPTION Phase - Requirements Analysis 修正
+
+---
+
+## Workflow Planning - 承認依頼
+**Timestamp**: 2026-05-20T00:03:00Z
+**AI Prompt**: "execution-plan-v2.md を確認して承認してください"
+**User Response**: "進んでください"
+**Status**: Approved
+**Context**: 実行計画 v2 作成完了。14ステージ実行・5ステージスキップ。3ユニット構成。
+
+---
+
+## Application Design - 仕様追加 v2
+**Timestamp**: 2026-05-20T00:04:00Z
+**User Input**: （承認済み・自動進行）
+**AI Response**: components-v2.md / component-methods-v2.md / services-v2.md / component-dependency-v2.md / application-design-v2.md 生成。新規13ファイル・変更5ファイルを定義。
+**Context**: INCEPTION Phase - Application Design Complete
+
+---
+
+## User Stories & Acceptance Tests - 仕様追加 v2
+**Timestamp**: 2026-05-20T00:05:00Z
+**User Input**: "ストーリー、受け入れ基準、受け入れテストも前回作成したのと同様に作成してください。また、今回の仕様変更によって既存機能が影響を受ける場合、ストーリー、受け入れ基準、受け入れテストを見直してください。"
+**AI Response**: stories.md に US-11〜14 追加・US-05/07/08 受け入れ基準更新。feature ファイル 4 件新規（US-11/12/13/14）・2 件更新（navigation/timeline）。cucumber.json に auth/roles/admin/likes プロファイル追加。
+**Context**: INCEPTION Phase - User Stories & Acceptance Tests Complete
+
+---
+
+## Units Generation (v2) - 承認
+**Timestamp**: 2026-05-20T01:00:00Z
+**User Input**: "承認"
+**AI Response**: unit-of-work-v2.md, unit-of-work-dependency-v2.md, unit-of-work-story-map-v2.md 生成完了。aidlc-state.md を v2 ステージ追加で更新。CONSTRUCTION PHASE Unit 1 へ進む。
+**Context**: INCEPTION Phase - Units Generation Complete (v2)
+
+---
+
+## Functional Design (Unit 1: Firebase基盤 + 認証) - 開始
+**Timestamp**: 2026-05-20T01:05:00Z
+**User Input**: "A"（CONSTRUCTION PHASE Unit 1 Functional Design へ進む）
+**AI Response**: Functional Design 計画作成。4つの確認事項を AskUserQuestion で質問。
+**Context**: CONSTRUCTION Phase - Functional Design (Unit 1) - Start
+
+---
+
+## Functional Design (Unit 1) - 設計確認Q&A
+**Timestamp**: 2026-05-20T01:06:00Z
+**User Input**: ニックネーム="1〜20文字（記号不可）" / ユーザー削除="Firestoreのみ削除" / ログイン失敗="ページ内にエラーメッセージ表示" / ローディング="全画面スピナー"
+**AI Response**: 4つの設計決定を確認。Functional Design アーティファクト（domain-entities.md, business-rules.md, business-logic-model.md, frontend-components.md）を生成。
+**Context**: CONSTRUCTION Phase - Functional Design (Unit 1) - Q&A Complete
+
+---
+
+## Functional Design (Unit 1) - 承認
+**Timestamp**: 2026-05-20T01:10:00Z
+**User Input**: "✅"
+**AI Response**: Functional Design 承認確認。NFR Requirements (Unit 1) へ進む。
+**Context**: CONSTRUCTION Phase - Functional Design (Unit 1) - Approved
+
+---
+
+## NFR Requirements (Unit 1) - Q&A
+**Timestamp**: 2026-05-20T01:15:00Z
+**User Input**: テスト戦略="Emulatorを共用" / 環境変数="エラーをスローして起動不可（Fail Fast）"
+**AI Response**: 2つのNFR決定を確認。nfr-requirements.md, tech-stack-decisions.md を生成。Security Baseline 全15ルール評価完了（Compliant 10, N/A 4, Partial 1）。
+**Context**: CONSTRUCTION Phase - NFR Requirements (Unit 1) - Q&A Complete
+
+---
+
+## NFR Requirements (Unit 1) - 承認
+**Timestamp**: 2026-05-20T01:20:00Z
+**User Input**: "✅"
+**AI Response**: NFR Requirements 承認確認。NFR Design (Unit 1) へ進む。
+**Context**: CONSTRUCTION Phase - NFR Requirements (Unit 1) - Approved
+
+---
+
+## NFR Design (Unit 1) - 生成完了
+**Timestamp**: 2026-05-20T01:25:00Z
+**User Input**: （自動進行）
+**AI Response**: nfr-design-patterns.md（6パターン）, logical-components.md（7コンポーネント）を生成。SECURITY-05/08/09/11/15 のパターン適用を明示。
+**Context**: CONSTRUCTION Phase - NFR Design (Unit 1) - Generated
+
+---
+
+## NFR Design (Unit 1) - 承認
+**Timestamp**: 2026-05-20T01:30:00Z
+**User Input**: "✅"
+**AI Response**: NFR Design 承認確認。Code Generation (Unit 1) Part 1 Planning へ進む。
+**Context**: CONSTRUCTION Phase - NFR Design (Unit 1) - Approved
+
+---
+
+## Code Generation (Unit 1) - Plan 承認
+**Timestamp**: 2026-05-20T01:35:00Z
+**User Input**: "A"（コード生成計画を承認して実装開始）
+**AI Response**: 22ステップ・9グループの計画で実装開始。
+**Context**: CONSTRUCTION Phase - Code Generation (Unit 1) - Plan Approved
+
+---
+
+## Code Generation (Unit 1) - 承認
+**Timestamp**: 2026-05-20T02:05:00Z
+**User Input**: "✅"
+**AI Response**: Unit 1 Code Generation 承認確認。Unit 2（権限制御 + 管理画面）Functional Design へ進む。
+**Context**: CONSTRUCTION Phase - Code Generation (Unit 1) - Approved
+
+---
+
+## Functional Design (Unit 2) - 承認
+**Timestamp**: 2026-05-20T02:15:00Z
+**User Input**: "✅"
+**AI Response**: Functional Design (Unit 2) 承認。NFR Requirements + NFR Design を連続実行。
+**Context**: CONSTRUCTION Phase - Functional Design (Unit 2) - Approved
+
+---
+
+## Functional Design (Unit 2) - Q&A
+**Timestamp**: 2026-05-20T02:10:00Z
+**User Input**: BottomNav="「記録」タブと置き換え" / 管理画面UI="カードリスト＋ドロップダウン" / 空状態ボタン="ログイン時のみ表示"
+**AI Response**: 3つの設計決定を確認。Functional Design アーティファクト生成（business-logic-model, business-rules, domain-entities, frontend-components）。
+**Context**: CONSTRUCTION Phase - Functional Design (Unit 2) - Q&A Complete
+
+---
+
+## NFR Requirements + NFR Design (Unit 2) - 生成完了
+**Timestamp**: 2026-05-20T02:20:00Z
+**User Input**: （自動進行）
+**AI Response**: NFR Requirements（nfr-requirements.md, tech-stack-decisions.md）+ NFR Design（nfr-design-patterns.md, logical-components.md）を生成。Security Baseline 全15ルール評価（Compliant 6, N/A 8, Partial 1）。
+**Context**: CONSTRUCTION Phase - NFR Requirements + NFR Design (Unit 2) - Generated
+
+---
+
+## Code Generation (Unit 1) - 実装完了
+**Timestamp**: 2026-05-20T02:00:00Z
+**User Input**: （自動進行）
+**AI Response**: 全22ステップ完了。新規17ファイル・変更3ファイル。firebase インストール、型定義、SDK初期化、AuthService、UserService、useAuthStore、LoginPage、ForbiddenPage、NicknameSetupModal、ProtectedRoute、App.tsx変更、AppLayout.tsx変更、6テストファイル生成。
+**Context**: CONSTRUCTION Phase - Code Generation (Unit 1) - All Steps Complete
+
+---
+
+## Code Generation - Unit 2 承認・Unit 3 進行指示
+**Timestamp**: 2026-05-20T03:00:00Z
+**User Input**: "A"
+**AI Response**: Unit 3 Functional Design を開始。
+**Context**: CONSTRUCTION Phase - Unit 2 Complete → Unit 3 Functional Design Start
+
+---
+
+## Code Generation (Unit 2: 権限制御+管理画面) - 実装完了
+**Timestamp**: 2026-05-20T03:00:00Z
+**User Input**: ✅（前セッションからの継続）
+**AI Response**: 全8ステップ完了。BottomNav.tsx変更（ロール別ナビ）、TimelinePage.tsx変更（isEditable + 空状態制御）、AdminUsersPage.tsx新規作成、App.tsx変更（プレースホルダ置換）、BottomNav.test.tsx更新、TimelinePage.test.tsx更新、AdminUsersPage.test.tsx新規作成、code-summary.md作成。
+**Context**: CONSTRUCTION Phase - Code Generation (Unit 2) - All Steps Complete
+
+---
+
+## Functional Design (Unit 3: いいね機能) - 完了
+**Timestamp**: 2026-05-20T03:30:00Z
+**User Input**: "A"（Unit 2 完了承認 → Unit 3 Functional Design 進行）
+**AI Response**: 4ファイル生成。domain-entities.md（LikeDoc型、Firestore構造、sessionStorageスキーム）、business-rules.md（6ルール）、business-logic-model.md（LikeServiceフロー、LikeButtonロジック）、frontend-components.md（LikeButton props/state/testid）。
+**Context**: CONSTRUCTION Phase - Functional Design (Unit 3) - Complete
+
+---
+
+## NFR Requirements + NFR Design (Unit 3: いいね機能) - 完了
+**Timestamp**: 2026-05-20T03:50:00Z
+**User Input**: ✅（NFR Requirements 承認）/ ✅（NFR Design 承認）
+**AI Response**: NFR Requirements: nfr-requirements.md（パフォーマンス・セキュリティ15ルール評価・PBTプロパティ3件）, tech-stack-decisions.md（新規依存なし・setDoc+merge採用）。NFR Design: nfr-design-patterns.md（4パターン定義）, logical-components.md（LikeService・LikeButton・RecordCard変更詳細）。
+**Context**: CONSTRUCTION Phase - NFR Requirements + NFR Design (Unit 3) - Complete
+
+---
+
+## Code Generation (Unit 3: いいね機能) - 計画承認待ち
+**Timestamp**: 2026-05-20T04:00:00Z
+**User Input**: ✅（NFR Design 承認）
+**AI Response**: コード生成計画を作成（8ステップ）。ユーザー承認待ち。
+**Context**: CONSTRUCTION Phase - Code Generation (Unit 3) Part 1 Planning
+
+---
+
+## Code Generation (Unit 3: いいね機能) - 実装完了
+**Timestamp**: 2026-05-20T04:30:00Z
+**User Input**: "A"（計画承認）
+**AI Response**: 全8ステップ完了。types/index.ts変更（LikeDoc追加）、LikeService.ts新規作成（Firestore+sessionStorage）、LikeButton.tsx新規作成（自律フェッチ・fail-safe・isLoadingガード）、TimelinePage.tsx変更（RecordCardにLikeButton追加）、LikeService.test.ts新規、LikeButton.test.tsx新規、TimelinePage.test.tsx更新（LikeButtonモック追加）、code-summary.md作成。
+**Context**: CONSTRUCTION Phase - Code Generation (Unit 3) - All Steps Complete
+
+---
+
+## Build and Test (v2) - 完了
+**Timestamp**: 2026-05-20T05:00:00Z
+**User Input**: ✅（Unit 3 Code Generation 承認）
+**AI Response**: Build and Test フェーズ完了。既存 v1 ファイル（build-instructions.md・unit-test-instructions.md・build-and-test-summary.md）を v2 向けに更新。Firebase Emulator 起動手順・v2 テストファイル一覧・セキュリティ対応状況を追加。合計 31 テストファイル（v1: 20 + v2: 11）。
+**Context**: CONSTRUCTION Phase - Build and Test (v2) - Complete
+
+---
+
+## Build and Test (v2) - 承認
+**Timestamp**: 2026-05-20T05:05:00Z
+**User Input**: "✅"
+**AI Response**: Build and Test 承認確認。Operations フェーズへ進む。
+**Context**: CONSTRUCTION Phase Complete → OPERATIONS PHASE
+
+---

@@ -50,7 +50,7 @@ describe('validateWeight', () => {
     it('fc.float で有効体重はエラーなし', () => {
       fc.assert(
         fc.property(
-          fc.float({ min: 0.01, max: 98.99, noNaN: true }),
+          fc.float({ min: Math.fround(0.01), max: Math.fround(98.99), noNaN: true }),
           (weight) => validateWeight(weight) === null,
         ),
       )
@@ -61,7 +61,7 @@ describe('validateWeight', () => {
     it('fc.float で 99 以上はエラーあり', () => {
       fc.assert(
         fc.property(
-          fc.float({ min: 99, max: 1e6, noNaN: true }),
+          fc.float({ min: Math.fround(99), max: Math.fround(1e6), noNaN: true }),
           (weight) => validateWeight(weight) !== null,
         ),
       )
@@ -70,7 +70,7 @@ describe('validateWeight', () => {
     it('fc.float で 0 以下はエラーあり', () => {
       fc.assert(
         fc.property(
-          fc.float({ min: -1e6, max: 0, noNaN: true }),
+          fc.float({ min: Math.fround(-1e6), max: Math.fround(0), noNaN: true }),
           (weight) => validateWeight(weight) !== null,
         ),
       )

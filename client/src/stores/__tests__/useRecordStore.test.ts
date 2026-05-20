@@ -1,5 +1,5 @@
+import 'fake-indexeddb/auto'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { IDBFactory } from 'fake-indexeddb'
 import { db } from '../../db/database'
 import { useRecordStore, selectFilteredRecords, selectLatestRecord } from '../useRecordStore'
 import { RecordService } from '../../services/RecordService'
@@ -15,8 +15,7 @@ const makeRecord = (overrides: Partial<GrowthRecord> = {}): Omit<GrowthRecord, '
 })
 
 beforeEach(async () => {
-  globalThis.indexedDB = new IDBFactory()
-  db.close()
+  await db.delete()
   await db.open()
   useRecordStore.setState({ records: [], isLoading: false, period: 'all' })
 })

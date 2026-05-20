@@ -33,10 +33,25 @@ npm run test:run
  ✓ src/pages/__tests__/TimelinePage.test.tsx
  ✓ src/pages/__tests__/PhotoGalleryPage.test.tsx
 
- Test Files  20 passed (20)
- Tests       XX passed (XX)
+ ✓ src/services/__tests__/AuthService.test.ts
+ ✓ src/services/__tests__/UserService.test.ts        (Firestore Emulator 必須)
+ ✓ src/services/__tests__/LikeService.test.ts        (Firestore Emulator 必須)
+ ✓ src/stores/__tests__/useAuthStore.test.ts
+ ✓ src/components/layout/__tests__/BottomNav.test.tsx
+ ✓ src/components/layout/__tests__/ProtectedRoute.test.tsx
+ ✓ src/components/features/__tests__/NicknameSetupModal.test.tsx
+ ✓ src/components/features/__tests__/LikeButton.test.tsx
+ ✓ src/pages/__tests__/LoginPage.test.tsx
+ ✓ src/pages/__tests__/AdminUsersPage.test.tsx
+ ✓ src/pages/__tests__/TimelinePage.test.tsx         (v2 LikeButton テスト含む)
+ [v1 テストファイル 20件]
+
+ Test Files  31 passed (31)
+ Tests       XXX passed (XXX)
  Duration    X.XXs
 ```
+
+> **Note**: `UserService.test.ts` と `LikeService.test.ts` は Firebase Emulator が起動中でないと失敗します。`firebase emulators:start --only auth,firestore` を事前に実行してください。
 
 ## 2. ウォッチモードで開発しながらテスト
 
@@ -92,7 +107,24 @@ cd client && npx vitest run src/components/features/__tests__/WeightChart \
 - `useRecordStore`: fetchRecords / CRUD / selector
 - `useUIStore`: toast タイマー / confirm / photo
 
-### Unit 2: コアUI
+### v2 Unit 1: Firebase基盤 + 認証（6ファイル）
+- `AuthService`: signInWithGoogle/Yahoo/signOut（vi.mock）
+- `UserService`: Firestore Emulator 実テスト（CRUD + isFirstUser）
+- `useAuthStore`: initialize / signIn / signOut / setAppUser
+- `LoginPage`: ボタン表示・エラー表示・ローディング
+- `ProtectedRoute`: spinner/redirect/forbidden/children/mid-load
+- `NicknameSetupModal`: バリデーション・初回 admin 昇格
+
+### v2 Unit 2: 権限制御 + 管理画面（3ファイル更新）
+- `BottomNav`: poster（6要素）/ viewer（5要素・nav-login）/ ログアウト
+- `TimelinePage`: isEditable（poster: 編集削除表示 / viewer: 非表示）+ LikeButton 表示
+- `AdminUsersPage`: 一覧・自己保護・ロール変更（楽観的更新）・削除・エラー
+
+### v2 Unit 3: いいね機能（3ファイル）
+- `LikeService`: getLikeCount（0/値/無効ID）・increment・セッション管理（Emulator）
+- `LikeButton`: 初期表示・クリック・エラー・fail-safe
+
+### Unit 2: コアUI（v1）
 - `BottomNav`: アクティブ検出（5パス）
 - `WeightInput`: バリデーション表示、PBT
 - `PhotoPicker`: 追加制限、削除ボタン

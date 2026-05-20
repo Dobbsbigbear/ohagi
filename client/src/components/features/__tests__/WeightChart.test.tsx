@@ -48,7 +48,7 @@ describe('WeightChart', () => {
               date: fc
                 .date({ min: new Date('2020-01-01'), max: new Date('2024-12-31') })
                 .map((d) => d.toISOString().split('T')[0]),
-              weightKg: fc.float({ min: 0.1, max: 50, noNaN: true }),
+              weightKg: fc.float({ min: Math.fround(0.1), max: Math.fround(50), noNaN: true }),
             }),
             { minLength: 2 },
           ),

@@ -1,13 +1,12 @@
+import 'fake-indexeddb/auto'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { IDBFactory } from 'fake-indexeddb'
 import { db } from '../../db/database'
 import { PhotoService } from '../PhotoService'
 
 const makeBuffer = (size = 100): ArrayBuffer => new ArrayBuffer(size)
 
 beforeEach(async () => {
-  globalThis.indexedDB = new IDBFactory()
-  db.close()
+  await db.delete()
   await db.open()
 })
 

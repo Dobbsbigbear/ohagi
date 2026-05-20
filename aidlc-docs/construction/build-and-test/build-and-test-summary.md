@@ -1,9 +1,10 @@
 # Build and Test Summary — おはぎ成長記録アプリ
 
 ## プロジェクト情報
-- **アプリ種別**: フロントエンド専用 React SPA（IndexedDB 永続化）
-- **実装ユニット**: Unit 1（データ層）/ Unit 2（コアUI）/ Unit 3（可視化）
-- **担当ストーリー**: US-01〜10 全件
+- **アプリ種別**: フロントエンド React SPA（IndexedDB + Firebase Firestore）
+- **実装ユニット（v1）**: Unit 1（データ層）/ Unit 2（コアUI）/ Unit 3（可視化）
+- **実装ユニット（v2）**: Unit 1（Firebase基盤+認証）/ Unit 2（権限制御+管理画面）/ Unit 3（いいね機能）
+- **担当ストーリー**: US-01〜14 全件
 
 ---
 
@@ -60,7 +61,26 @@
 - `src/pages/__tests__/TimelinePage.test.tsx`
 - `src/pages/__tests__/PhotoGalleryPage.test.tsx`
 
-**合計**: 20 テストファイル
+### v2 追加ユニット（11ファイル）
+
+**v2 Unit 1: Firebase基盤 + 認証（6ファイル）**
+- `src/services/__tests__/AuthService.test.ts`
+- `src/services/__tests__/UserService.test.ts`（Firestore Emulator）
+- `src/stores/__tests__/useAuthStore.test.ts`
+- `src/pages/__tests__/LoginPage.test.tsx`
+- `src/components/layout/__tests__/ProtectedRoute.test.tsx`
+- `src/components/features/__tests__/NicknameSetupModal.test.tsx`
+
+**v2 Unit 2: 権限制御 + 管理画面（3ファイル更新）**
+- `src/components/layout/__tests__/BottomNav.test.tsx`（更新）
+- `src/pages/__tests__/TimelinePage.test.tsx`（更新）
+- `src/pages/__tests__/AdminUsersPage.test.tsx`
+
+**v2 Unit 3: いいね機能（2ファイル）**
+- `src/services/__tests__/LikeService.test.ts`（Firestore Emulator）
+- `src/components/features/__tests__/LikeButton.test.tsx`
+
+**合計**: 31 テストファイル（v1: 20 + v2新規: 8 + v2更新: 3）
 
 ---
 
@@ -85,7 +105,10 @@ cd client && npm install && npx playwright install chromium
 # 2. 型チェック
 npx tsc --noEmit
 
-# 3. ユニット・統合・PBT テスト
+# 2.5 Firebase Emulator 起動（別ターミナル）
+cd client && firebase emulators:start --only auth,firestore
+
+# 3. ユニット・統合・PBT テスト（Emulator 起動後）
 npm run test:run
 
 # 4. プロダクションビルド
@@ -104,6 +127,7 @@ npm audit
 
 ## セキュリティ対応状況（Security Baseline Extension）
 
+### v1（IndexedDB）
 | チェック項目 | 状態 |
 |-----------|------|
 | XSS（dangerouslySetInnerHTML 不使用） | ✅ 対応済み |
@@ -111,6 +135,16 @@ npm audit
 | 依存パッケージ脆弱性 | `npm audit` で確認 |
 | ストレージクォータ監視（80%警告） | ✅ PATTERN-03 実装済み |
 | 写真サイズ制限（2MB） | ✅ PATTERN-05 実装済み |
+
+### v2（Firebase）
+| チェック項目 | 状態 |
+|-----------|------|
+| 認証（Google/Yahoo OAuth） | ✅ Firebase Auth 実装済み |
+| ロールベースルート保護 | ✅ ProtectedRoute（SECURITY-08） |
+| 管理者自己保護 | ✅ isSelf フラグ（SECURITY-09） |
+| エラー時のユーザー通知 | ✅ showToast（SECURITY-15） |
+| Firestore セキュリティルール | ✅ users（認証必須）/ likes（open・文書化済み例外） |
+| 環境変数管理 | ✅ VITE_FIREBASE_* を .env.local に分離 |
 
 ---
 

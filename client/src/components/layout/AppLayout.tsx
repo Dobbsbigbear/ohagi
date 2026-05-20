@@ -1,13 +1,26 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { BottomNav } from './BottomNav'
 import { Toast } from '../ui/Toast'
 import { ConfirmDialog } from '../ui/ConfirmDialog'
+import { NicknameSetupModal } from '../features/NicknameSetupModal'
 import { checkStorageQuota } from '../../utils/storageMonitor'
 import { useUIStore } from '../../stores/useUIStore'
+import { useAuthStore } from '../../stores/useAuthStore'
 
 export function AppLayout() {
   const showToast = useUIStore((s) => s.showToast)
+  const { initialize, isInitialized, firebaseUser, appUser } = useAuthStore()
+  const [showNicknameModal, setShowNicknameModal] = useState(false)
+
+  useEffect(() => {
+    const unsubscribe = initialize()
+    return unsubscribe
+  }, [initialize])
+
+  useEffect(() => {
+    setShowNicknameModal(isInitialized && firebaseUser !== null && appUser === null)
+  }, [isInitialized, firebaseUser, appUser])
 
   useEffect(() => {
     checkStorageQuota().then((status) => {
@@ -29,6 +42,9 @@ export function AppLayout() {
       <BottomNav />
       <Toast />
       <ConfirmDialog />
+      {showNicknameModal && (
+        <NicknameSetupModal onComplete={() => setShowNicknameModal(false)} />
+      )}
     </div>
   )
 }

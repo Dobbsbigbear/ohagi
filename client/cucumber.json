@@ -55,5 +55,45 @@
     ],
     "loader": ["tsx/esm"],
     "format": ["progress-bar"]
+  },
+  "auth": {
+    "paths": ["acceptance/features/US-11_auth/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": ["progress-bar"]
+  },
+  "roles": {
+    "paths": ["acceptance/features/US-12_roles/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": ["progress-bar"]
+  },
+  "admin": {
+    "paths": ["acceptance/features/US-13_admin/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": ["progress-bar"]
+  },
+  "likes": {
+    "paths": ["acceptance/features/US-14_likes/**/*.feature"],
+    "import": [
+      "acceptance/support/world.ts",
+      "acceptance/support/hooks.ts",
+      "acceptance/step-definitions/**/*.steps.ts"
+    ],
+    "loader": ["tsx/esm"],
+    "format": ["progress-bar"]
   }
 }

@@ -5,7 +5,9 @@ import { RecordService } from '../services/RecordService'
 import { PhotoService } from '../services/PhotoService'
 import { useRecordStore } from '../stores/useRecordStore'
 import { useUIStore } from '../stores/useUIStore'
+import { useAuthStore } from '../stores/useAuthStore'
 import { PhotoThumbnail } from '../components/features/PhotoThumbnail'
+import { LikeButton } from '../components/features/LikeButton'
 import { EmptyState } from '../components/ui/EmptyState'
 import { LoadingSpinner } from '../components/ui/LoadingSpinner'
 import { formatDate } from '../utils/dateUtils'
@@ -18,45 +20,54 @@ interface RecordCardProps {
   photoId: number | undefined
   onEdit: (id: number) => void
   onDelete: (id: number) => void
+  isEditable: boolean
 }
 
-function RecordCard({ record, photoId, onEdit, onDelete }: RecordCardProps) {
+function RecordCard({ record, photoId, onEdit, onDelete, isEditable }: RecordCardProps) {
   return (
     <div
       data-testid={`record-card-${record.id}`}
-      className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm"
+      className="rounded-xl border border-gray-200 bg-white shadow-sm"
     >
-      <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
-        {photoId !== undefined && (
-          <PhotoThumbnail photoId={photoId} onClick={() => {}} alt="記録写真" />
+      <div className="flex items-center gap-3 p-3">
+        <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
+          {photoId !== undefined && (
+            <PhotoThumbnail photoId={photoId} onClick={() => {}} alt="記録写真" />
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <p className="text-sm text-gray-500">{formatDate(record.date)}</p>
+          <p className="text-lg font-semibold text-gray-800">{record.weightKg.toFixed(2)} kg</p>
+          {record.notes && (
+            <p className="mt-0.5 truncate text-xs text-gray-400">{record.notes}</p>
+          )}
+        </div>
+
+        {isEditable && (
+          <div className="flex flex-col gap-1">
+            <button
+              data-testid={`edit-button-${record.id}`}
+              onClick={() => onEdit(record.id!)}
+              aria-label="記録を編集"
+              className="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50"
+            >
+              <Pencil size={18} />
+            </button>
+            <button
+              data-testid={`delete-button-${record.id}`}
+              onClick={() => onDelete(record.id!)}
+              aria-label="記録を削除"
+              className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+            >
+              <Trash2 size={18} />
+            </button>
+          </div>
         )}
       </div>
 
-      <div className="min-w-0 flex-1">
-        <p className="text-sm text-gray-500">{formatDate(record.date)}</p>
-        <p className="text-lg font-semibold text-gray-800">{record.weightKg.toFixed(2)} kg</p>
-        {record.notes && (
-          <p className="mt-0.5 truncate text-xs text-gray-400">{record.notes}</p>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <button
-          data-testid={`edit-button-${record.id}`}
-          onClick={() => onEdit(record.id!)}
-          aria-label="記録を編集"
-          className="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50"
-        >
-          <Pencil size={18} />
-        </button>
-        <button
-          data-testid={`delete-button-${record.id}`}
-          onClick={() => onDelete(record.id!)}
-          aria-label="記録を削除"
-          className="rounded-lg p-2 text-red-500 hover:bg-red-50"
-        >
-          <Trash2 size={18} />
-        </button>
+      <div className="border-t border-gray-100 px-3 py-1">
+        <LikeButton recordId={record.id!} />
       </div>
     </div>
   )
@@ -66,6 +77,8 @@ export function TimelinePage() {
   const navigate = useNavigate()
   const deleteRecord = useRecordStore((s) => s.deleteRecord)
   const showConfirm = useUIStore((s) => s.showConfirm)
+  const appUser = useAuthStore((s) => s.appUser)
+  const isPoster = appUser?.role === 'poster' || appUser?.role === 'admin'
 
   const [page, setPage] = useState(0)
   const [total, setTotal] = useState(0)
@@ -123,7 +136,7 @@ export function TimelinePage() {
         <EmptyState
           icon={<List className="text-gray-300" size={48} />}
           title="まだ記録がありません"
-          action={{ label: '記録を追加', onClick: () => navigate('/record') }}
+          action={isPoster ? { label: '記録を追加', onClick: () => navigate('/record') } : undefined}
         />
       ) : (
         <div className="flex flex-col gap-3">
@@ -134,6 +147,7 @@ export function TimelinePage() {
               photoId={photoIdMap.get(record.id!)}
               onEdit={handleEdit}
               onDelete={handleDelete}
+              isEditable={isPoster}
             />
           ))}
 

@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users: 認証済みユーザーのみ読み取り可
+    // 作成は本人のみ（初回ログイン時）
+    // 更新・削除は管理者のみ
+    match /users/{uid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth.uid == uid;
+      allow update, delete: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // likes: いいね数のみ保持（PII なし）
+    // 閲覧者もいいね可能な仕様のため open read/write（文書化済み例外）
+    match /likes/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

@@ -22,11 +22,12 @@ describe('PhotoPicker', () => {
   })
 
   it('maxPhotos に達したら追加ボタンが非表示になる', () => {
+    const files = [1, 2, 3, 4, 5].map((i) => new File([], `${i}.jpg`))
     const previews = ['url1', 'url2', 'url3', 'url4', 'url5']
     render(
       <PhotoPicker
         {...defaultProps}
-        newFiles={[new File([], 'a.jpg')] as File[]}
+        newFiles={files}
         newPreviewUrls={previews}
       />,
     )
